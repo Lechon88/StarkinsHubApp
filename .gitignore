@@ -1,0 +1,10 @@
+# Virtuelle Umgebung ignorieren
+.venv/
+
+# Python Cache ignorieren
+__pycache__/
+
+# PyInstaller-Ordner ignorieren
+build/
+dist/
+*.spe

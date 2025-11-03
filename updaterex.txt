@@ -1,0 +1,45 @@
+:: updater.bat
+@echo off
+echo ===========================================
+echo ==   Starkins Hub Auto-Updater           ==
+echo ===========================================
+echo.
+echo Schliesse Hauptanwendung (StarkinsHub.exe)...
+taskkill /F /IM StarkinsHub.exe > nul
+echo Warte 3 Sekunden...
+timeout /t 3 /nobreak > nul
+
+echo.
+echo Loesche alte Update-Datei (falls vorhanden)...
+del update.zip > nul 2>&1
+
+echo.
+echo Lade neues Update herunter...
+:: (KORRIGIERTE ZEILE - Der Link muss in ' ' stehen)
+powershell -c "Invoke-WebRequest -Uri '[https://github.com/Lechon88/StarkinsHubApp/releases/latest/download/2.0.0.zip](https://github.com/Lechon88/StarkinsHubAoo/releases/latest/download/2.0.0.zip)' -OutFile 'update.zip'"
+
+echo.
+echo Pruefe, ob Download erfolgreich war...
+if not exist "update.zip" (
+    echo FEHLER: Download fehlgeschlagen!
+    echo Das Fenster schliesst sich in 10 Sekunden.
+    timeout /t 10
+    exit /b
+)
+
+echo.
+echo Entpacke Update...
+:: 'tar' ist bei Windows 10/11 standardmaessig dabei
+tar -xf update.zip
+
+echo.
+echo Loesche Update-Datei...
+del update.zip
+
+echo.
+echo Update abgeschlossen! Starte App neu...
+start "" "StarkinsHub.exe"
+
+echo.
+echo Schliesse Updater.
+exit
